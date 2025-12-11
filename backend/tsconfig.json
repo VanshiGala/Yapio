@@ -2,14 +2,22 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
+    "rootDir": "./src", //imp
+     "outDir": "./dist", //imp
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
+    "module": "nodenext", //no file extension issue
+    
+    "target": "es2017", //imp
+    //"types": ["node", "express"],
+   "typeRoots": [
+      "./node_modules/@types",
+      "./src/types"
+    ],
+
+
+
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -33,12 +41,20 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    "strict": true,
+    "strict": true, //imp
     "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
+   // "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+    "noEmit": true, // for .ts file ; only during dev
+    "esModuleInterop": true, //for .ts file
+    "allowImportingTsExtensions":true //for .ts file
+
+  },
+ "include": [
+    "src/**/*.ts",
+    "src/types/**/*.d.ts"   // ← THIS LINE IS CRUCIAL
+  ]
 }

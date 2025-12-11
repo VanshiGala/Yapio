@@ -1,6 +1,8 @@
 import axios from "axios"
 import { useEffect } from "react";
-
+import {Route, Routes} from "react-router-dom"
+import Home from "././pages/Home"
+import Navbar from "./components/Navbar"
 function App() {
 
   useEffect(()=>{
@@ -12,7 +14,10 @@ function App() {
  
   return (
     <>
-      <h1>Hello from frontend</h1>
+        <Navbar/>
+        <Routes>
+          <Route path="/home" element={<Home/>}/>
+        </Routes>
     </>
   )
 }
