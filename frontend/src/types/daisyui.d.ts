@@ -1,2 +1,2 @@
-declare module "daisyui";
-export{}
+// declare module "daisyui";
+// export{}

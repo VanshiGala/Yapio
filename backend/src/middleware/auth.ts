@@ -10,23 +10,24 @@ export const protectRoute=async(req:Request,res:Response,next:NextFunction)=>{
     try{
         const token = req.cookies.jwt;
         if(!token){
-            res.status(401).json({message:"Unauthorised token - No token provided"})
+            return res.status(401).json({message:"Unauthorised token - No token provided"})
         }
         const decoded = jwt.verify(token,process.env.JWT_SECRET!) as JwtPayload
         if(!decoded?.userId){
-            res.status(401).json({message:"Unauthorised - Invalid provided"})
+            return res.status(401).json({message:"Unauthorised - Invalid provided"})
         }
 
         const user = await User.findOne({_id:decoded.userId}).select("-password")
         if(!user){
-            res.status(404).json({message:"User not found"})
+            return res.status(404).json({message:"User not found"})
             return
         }
         req.user = user
         next()
       
     }catch(error){
-        console.log("Error :" ,(error as Error).message)
+        console.log("Error :" ,(error as Error).message);
+        return res.status(401).json({ message: "Unauthorized - Token failed" });
     }
 }
 

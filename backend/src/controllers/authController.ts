@@ -8,10 +8,10 @@ export const signup=async (req:Request,res:Response)=>{
     const {email,fullName,password,profilePic} = req.body;
     try{
         if (!fullName || !email || !password) {
-            return res.status(404).json({message:"Minimum length of password should be 6"})
+            return res.status(400).json({message:"Minimum length of password should be 6"})
         }
         if (password.length < 6){
-            return res.status(404).json({message:"Minimum length of password should be 6"})
+            return res.status(400).json({message:"Minimum length of password should be 6"})
         }
         const user = await User.findOne({email})
         if (user){
@@ -98,10 +98,5 @@ export const updateProfile=async(req:Request,res:Response)=>{
 }
 
 export const checkAuth=async(req:Request,res:Response)=>{
-    try{
-        res.send(200).json(req.user)
-    }catch(error){
-        console.log("User not authenticated ", (error as Error).message)
-        res.status(500).json({message:"Internal server error"})
-    }
+ res.status(200).json(req.user);
 }

@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken"
 import { Response } from "express"
 
-export const generateToken = (userId:String, res:Response) =>{
+export const generateToken = (userId:string, res:Response) =>{
     const token = jwt.sign({userId}, process.env.JWT_SECRET!,{
         expiresIn:"7d"
     })
@@ -11,5 +11,5 @@ export const generateToken = (userId:String, res:Response) =>{
         sameSite:"strict",
         secure:process.env.NODE_ENV !== "development" //false
     })
-    return token
+    //return token
 }
