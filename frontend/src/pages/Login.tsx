@@ -8,7 +8,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  // Destructure properly from your auth store
+  // Destructure from auth store
   const { login, isLoggingIn } = useAuthStore();
 
   const navigate = useNavigate();
@@ -17,7 +17,7 @@ function Login() {
     e.preventDefault();
     setError("");
 
-    // Use the store's setter instead of calling isLoggingIn(true)
+    
 
     try {
       await login({ email, password });

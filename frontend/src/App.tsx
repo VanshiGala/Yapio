@@ -13,7 +13,7 @@ import {Toaster} from "react-hot-toast"
 
 function App() {
 
-  const {checkAuth, authUser, isCheckingAuth} = useAuthStore() 
+  const {checkAuth, authUser, isCheckingAuth, onlineUsers} = useAuthStore() 
   useEffect(()=>{
     checkAuth()
   },[checkAuth])
@@ -22,12 +22,13 @@ function App() {
       <Loader className="animate-spin size-10"/>
     </div>
   )
- console.log("authUser value:", authUser);
-console.log("authUser type:", typeof authUser);
+//  console.log("authUser value:", authUser);
+// console.log("authUser type:", typeof authUser);
+console.log(onlineUsers)
 
 
   return (
-    <div className="bg-gradient-to-br from-gray-900 to-black min-h-screen">
+    <div className=" `bg-gradient-to-br` from-gray-900 to-black min-h-screen">
         <Navbar/>
         <Routes>
           {/* protected routes */}
